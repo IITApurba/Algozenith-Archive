@@ -8,6 +8,7 @@ int main()
     long long int dis[n + 1][n + 1];
     int r[n + 1];
     vector<long long int> ans;
+
     for (int i = 1; i <= n; i++)
     {
         for (int j = 1; j <= n; j++)
@@ -15,6 +16,7 @@ int main()
             cin >> dis[i][j];
         }
     }
+
     for (int i = 1; i <= n; i++)
         cin >> r[i];
 

@@ -38,8 +38,10 @@ void dijkstra(int sc)
     {
         ii fs = pq.top();
         pq.pop();
+
         if (vis[fs.F])
             continue;
+
         vis[fs.F] = 1;
 
         for (auto v : g[fs.F])

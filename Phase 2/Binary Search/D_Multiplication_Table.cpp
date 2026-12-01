@@ -13,7 +13,7 @@ bool check(ll mid)
         cnt += min(mid / i, m);
     }
 
-    if(cnt>=k)
+    if (cnt >= k)
         return true;
     else
         return false;
@@ -24,7 +24,7 @@ void solve()
     cin >> n >> m >> k;
     ll ans = -1;
 
-    ll lo = 0, hi = n*m;
+    ll lo = 0, hi = n * m;
 
     while (lo <= hi)
     {

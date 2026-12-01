@@ -36,7 +36,6 @@ vector<vector<int>> combinationSum(int k, int n)
     return ans;
 }
 
-
 void checker()
 {
     int k, n;

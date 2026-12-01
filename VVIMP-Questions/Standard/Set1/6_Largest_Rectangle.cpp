@@ -1,35 +1,48 @@
 #include <bits/stdc++.h>
-using namespace std;
-
 #define int long long
+using namespace std;
 
 void solve()
 {
     int n;
     cin >> n;
-
     vector<int> a(n);
     for (int i = 0; i < n; i++)
+    {
         cin >> a[i];
-
-    // leftMax[i] = tallest bar from index 0 to i
-    vector<int> leftMax(n);
-    leftMax[0] = a[0];
-    for (int i = 1; i < n; i++)
-        leftMax[i] = max(leftMax[i - 1], a[i]);
-
-    // rightMax[i] = tallest bar from index i to n-1
-    vector<int> rightMax(n);
-    rightMax[n - 1] = a[n - 1];
-    for (int i = n - 2; i >= 0; i--)
-        rightMax[i] = max(rightMax[i + 1], a[i]);
-
-    // water on top of bar i = min(left wall, right wall) - its own height
-    int water = 0;
+    }
+    stack<int> st;
+    vector<int> l(n, -1), r(n, n);
     for (int i = 0; i < n; i++)
-        water += min(leftMax[i], rightMax[i]) - a[i];
-
-    cout << water << "\n";
+    {
+        while (!st.empty() && a[st.top()] >= a[i])
+        {
+            st.pop();
+        }
+        if (!st.empty())
+            l[i] = st.top();
+        st.push(i);
+    }
+    while (!st.empty())
+    {
+        st.pop();
+    }
+    for (int i = n - 1; i >= 0; i--)
+    {
+        while (!st.empty() && a[st.top()] >= a[i])
+        {
+            st.pop();
+        }
+        if (!st.empty())
+            r[i] = st.top();
+        st.push(i);
+    }
+    int maxi = 0;
+    for (int i = 0; i < n; i++)
+    {
+        maxi = max(maxi, (r[i] - l[i] - 1) * a[i]);
+    }
+    cout << maxi << endl;
 }
 
 signed main()
@@ -40,7 +53,6 @@ signed main()
 
     int t = 1;
     cin >> t;
-
     while (t--)
         solve();
 
